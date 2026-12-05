@@ -1,6 +1,8 @@
-﻿using NodeDash.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using NodeDash.Models;
 using NodeDash.Services;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -8,19 +10,19 @@ using System.Windows.Threading;
 
 namespace NodeDash.ViewModels
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public partial class MainViewModel : ObservableObject
     {
         private readonly string _Rig_Path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Godot", "app_userdata", "NODE Protocol", "player_rig.json");
         private readonly string _Status_Path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Godot", "app_userdata", "NODE Protocol", "node_status.json");
         private long lastupdated = 0;
-        public event PropertyChangedEventHandler? PropertyChanged;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ScrollerHeight))]
+        private double _windowHeight = 768;
+
         private StatusModel _status = new();
         private RigModel _rig = new();
 
-        protected void OnPropertyChanged([CallerMemberName] string? name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
 
         public double Btc_To_USD
         {
@@ -733,6 +735,19 @@ namespace NodeDash.ViewModels
                 }
             }
         }
+        public double ScrollerHeight
+        {
+            get
+            {
+                const double ItemsSize = 68;
+                const double MarginTrim = 8;
+                const double Minitems = 2;
+
+                var HowMany = Math.Floor((WindowHeight - 768) / 64);
+                var clamped = Math.Clamp(2+HowMany, Minitems,99);
+                return clamped * ItemsSize - MarginTrim;
+            }
+        }
         public StatusModel Status
         {
             get
@@ -770,6 +785,7 @@ namespace NodeDash.ViewModels
                 OnPropertyChanged(nameof(BreakerBarValue));
                 OnPropertyChanged(nameof(BreakerBarColor));
                 OnPropertyChanged(nameof(GpuThrottleTempBarColor));
+                OnPropertyChanged(nameof(ScrollerHeight));
             }
 
         }
@@ -836,6 +852,7 @@ namespace NodeDash.ViewModels
                 OnPropertyChanged(nameof(CurrentTime));
                 OnPropertyChanged(nameof(ConnectStatusText));
                 OnPropertyChanged(nameof(ConnectStatusIcon));
+                OnPropertyChanged(nameof(ScrollerHeight));
                 _busy = false;
             }
 

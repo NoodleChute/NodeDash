@@ -6,13 +6,16 @@
 	xmlns:local="clr-namespace:NodeDash"
     xmlns:services="clr-namespace:NodeDash.Services"
     mc:Ignorable="d"
+    SizeChanged="OnWindowSizeChanged"
     UseLayoutRounding="True"
-    Title="NodeDash" Height="768" Width="1024" MinHeight="768" MinWidth="1024"
+    Title="NodeDash" MinHeight="768" MinWidth="1024"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     FontFamily="Cascadia Mono, Consolas"
-	xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:viewmodels="clr-namespace:NodeDash.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}">
+	xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:viewmodels="clr-namespace:NodeDash.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}">
 	<!-- Main Grid -->
 	<Grid Background="{DynamicResource ApplicationBackgroundBrush}">
 		<Grid.RowDefinitions>
@@ -28,7 +31,7 @@
         <ui:TitleBar Title="NodeDash" Grid.Row="0" Grid.ColumnSpan="2" Height="30" />
         <!-- End Title Bar -->
 		<!-- Start Top Card -->
-		<ui:Card Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Margin="14,5,14,5" BorderThickness="3"
+		<ui:Card Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Margin="7,5,7,5" BorderThickness="3"
             VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 			<Grid Margin="0">
@@ -61,14 +64,14 @@
 						<RowDefinition Height="*" />
 						<RowDefinition Height="*" />
 					</Grid.RowDefinitions>
-					<ui:TextBlock Grid.Row="0" Text="Current Connection" HorizontalAlignment="Center" FontSize="14"
+					<ui:TextBlock Grid.Row="0" Text="Current Connection" HorizontalAlignment="Center" FontSize="16"
                         Foreground="#FF9A9A9A" FontWeight="Medium" Margin="0,0,0,5"/>
 					<Border Grid.Row="1" BorderThickness="1" BorderBrush="#FFABABAB" CornerRadius="5">
 						<ui:TextBlock  Text="{Binding CurrentConnection}" HorizontalAlignment="Center" FontSize="24" FontWeight="Medium" Margin="3" Typography.NumeralAlignment="Tabular"/>
 					</Border>
 				</Grid>
 				<!-- End Connected Info Grid -->
-				<ui:TextBlock Grid.Column="2" Text="{Binding CurrentTime}" VerticalAlignment="Top" Foreground="#FF9A9A9A" FontSize="18" HorizontalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
+				<ui:TextBlock Grid.Column="2" Text="{Binding CurrentTime}" VerticalAlignment="Top" Foreground="#FF9A9A9A" FontSize="20" HorizontalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
 			</Grid>
 		</ui:Card>
 		<!-- End Top Card -->
@@ -78,14 +81,14 @@
 				<RowDefinition Height="230"/>
 				<RowDefinition Height="*"/>
 			</Grid.RowDefinitions>
-			<ui:Card Grid.Row="0" Grid.Column="0" BorderThickness="3" Margin="14,5,5,5" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+			<ui:Card Grid.Row="0" Grid.Column="0" BorderThickness="3" Margin="7,5,5,5" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="25"/>
 						<RowDefinition Height="auto"/>
 						<RowDefinition Height="*"/>
 					</Grid.RowDefinitions>
-					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Infrastructure" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="12" Foreground="#FF9A9A9A" FontWeight="Medium"/>
+					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Infrastructure" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="15" Foreground="#FF9A9A9A" FontWeight="Medium"/>
 					<Separator Grid.Row="1" Grid.Column="0" Margin="0,0,0,5"/>
 					<Grid Grid.Row="2">
 						<Grid.RowDefinitions>
@@ -101,23 +104,23 @@
 							<ColumnDefinition Width="*"/>
 							<ColumnDefinition Width="auto"/>
 						</Grid.ColumnDefinitions>
-						<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Botnet" FontSize="12" Foreground="#FF9A9A9A"/>
-						<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="C2 Beacons" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Right"/>
-						<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="28" HorizontalAlignment="Left" Margin="0,15,0,15">
-							<Run Text="{Binding Status.Botnet_Bots}" FontFamily="Segoe UI" FontWeight="Medium" Typography.NumeralAlignment="Tabular"/><Run Text="/" FontSize="12" Foreground="#FF9A9A9A"/><Run Text="{Binding Status.Botnet_Bots_Max}" FontSize="12" FontFamily="Segoe UI" FontWeight="Medium" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
+						<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Botnet" FontSize="15" Foreground="#FF9A9A9A"/>
+						<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="C2 Beacons" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Right"/>
+						<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="28" HorizontalAlignment="Left" Margin="0,5,0,5">
+							<Run Text="{Binding Status.Botnet_Bots}" FontFamily="Segoe UI" FontWeight="Medium" Typography.NumeralAlignment="Tabular"/><Run Text="/" FontSize="15" Foreground="#FF9A9A9A"/><Run Text="{Binding Status.Botnet_Bots_Max}" FontSize="15" FontFamily="Segoe UI" FontWeight="Medium" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
 						</ui:TextBlock>
-						<ui:TextBlock Grid.Row="1" Grid.Column="1" FontSize="28" HorizontalAlignment="Right" Margin="0,15,0,15">
-							<Run Text="{Binding Status.C2_Beacons_Online}" FontFamily="Segoe UI" FontWeight="Medium" Typography.NumeralAlignment="Tabular"/><Run Text="/" FontSize="12" Foreground="#FF9A9A9A"/><Run Text="{Binding Status.C2_Beacons}" FontSize="12" FontFamily="Segoe UI" FontWeight="Medium" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
+						<ui:TextBlock Grid.Row="1" Grid.Column="1" FontSize="28" HorizontalAlignment="Right" Margin="0,5,0,5">
+							<Run Text="{Binding Status.C2_Beacons_Online}" FontFamily="Segoe UI" FontWeight="Medium" Typography.NumeralAlignment="Tabular"/><Run Text="/" FontSize="15" Foreground="#FF9A9A9A"/><Run Text="{Binding Status.C2_Beacons}" FontSize="15" FontFamily="Segoe UI" FontWeight="Medium" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
 						</ui:TextBlock>
-						<ui:TextBlock Grid.Row="3" Grid.Column="0" Text="Botnet CSI Alert Level" FontSize="12" Foreground="#FF9A9A9A"/>
-						<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
+						<ui:TextBlock Grid.Row="3" Grid.Column="0" Text="Botnet CSI Alert Level" FontSize="15" Foreground="#FF9A9A9A"/>
+						<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
 							<Run Text="{Binding Status.Botnet_Csi,StringFormat=N2}" Foreground="{Binding BotnetCSIColor}" FontFamily="Segoe UI" FontWeight="Medium"/>
 							<Run Text="/"/>
 							<Run Text="{Binding Status.Botnet_Csi_Alert_At, StringFormat=N2}" FontFamily="Segoe UI" FontWeight="Medium"/>
 						</ui:TextBlock>
                         <ProgressBar services:ProgressBarSmoother.SmoothValue="{Binding BotnetCSIValue}" Foreground="{Binding BotnetCSIColor}" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Height="6" Margin="0,5,0,10" />
-						<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="C2 DI Seizure Risk" FontSize="12" Foreground="#FF9A9A9A"/>
-						<ui:TextBlock Grid.Row="5" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
+						<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="C2 DI Seizure Risk" FontSize="15" Foreground="#FF9A9A9A"/>
+						<ui:TextBlock Grid.Row="5" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
 							<Run Text="{Binding Status.C2_Di,StringFormat=N2}" Foreground="{Binding C2DiColor}" FontFamily="Segoe UI" FontWeight="Medium"/>
 							<Run Text="/"/>
 							<Run Text="{Binding Status.C2_Di_Seizure_at,StringFormat=N2}" FontFamily="Segoe UI" FontWeight="Medium"/>
@@ -126,7 +129,7 @@
 					</Grid>
 				</Grid>
 			</ui:Card>
-			<ui:Card Grid.Row="1" Grid.Column="0" Margin="14,5,5,14" BorderThickness="3" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+			<ui:Card Grid.Row="1" Grid.Column="0" Margin="7,5,5,14" BorderThickness="3" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="25"/>
@@ -146,10 +149,10 @@
 						<ColumnDefinition Width="*"/>
 						<ColumnDefinition Width="auto"/>
 					</Grid.ColumnDefinitions>
-					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Threat &amp; System Telemetry" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="12" Foreground="#FF9A9A9A" FontWeight="Medium"/>
+					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Threat &amp; System Telemetry" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="15" Foreground="#FF9A9A9A" FontWeight="Medium"/>
 					<Separator Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"  Margin="0,0,0,5"/>
-					<ui:TextBlock Grid.Row="2" Grid.Column="0" Text="Active Investigations" VerticalAlignment="Bottom" FontSize="12" Foreground="#FF9A9A9A"/>
-					<ui:TextBlock Grid.Row="2" Grid.Column="1" Text="Closest Trace" VerticalAlignment="Bottom" FontSize="12" Foreground="#FF9A9A9A"/>
+					<ui:TextBlock Grid.Row="2" Grid.Column="0" Text="Active Investigations" VerticalAlignment="Bottom" FontSize="15" Foreground="#FF9A9A9A"/>
+					<ui:TextBlock Grid.Row="2" Grid.Column="1" Text="Closest Trace" VerticalAlignment="Bottom" FontSize="15" Foreground="#FF9A9A9A"/>
 					<ui:TextBlock Grid.Row="3" Grid.Column="0">
 						<Run Text="{Binding Status.Investigations}" FontSize="30" Foreground="{Binding InvestigationColor}" Typography.NumeralAlignment="Tabular" FontWeight="Medium" FontFamily="Segoe UI"/>
 					</ui:TextBlock>
@@ -158,14 +161,14 @@
 						<Run Text="Hops"/>
 					</ui:TextBlock>
 					<Separator Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Margin="0,5,0,10"/>
-					<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="Surveillance Status" VerticalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
-					<ui:TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding MonitorStatusText}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Foreground="{Binding MonitorStatusColor}" FontWeight="Bold" Margin="0,0,0,8"/>
-					<ui:TextBlock Grid.Row="6" Grid.Column="0" Text="Current Heat" VerticalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
-					<ui:TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding Status.Heat, StringFormat=N2}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="16" Foreground="{Binding HeatColor}" Margin="0,0,0,8" Typography.NumeralAlignment="Tabular"/>
-					<ui:TextBlock Grid.Row="7" Grid.Column="0" Text="Current Trust Level" VerticalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
-					<ui:TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Status.Trust}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="16" Foreground="#FF9A9A9A" Margin="0,0,0,8" Typography.NumeralAlignment="Tabular"/>
-					<ui:TextBlock Grid.Row="8" Grid.Column="0" Text="Last Data Sync" VerticalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A"/>
-					<ui:TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding LastUpdateTime}" VerticalAlignment="Center" HorizontalAlignment="left" FontSize="12" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
+					<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="Surveillance Status" VerticalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
+					<ui:TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding MonitorStatusText}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="15" Foreground="{Binding MonitorStatusColor}" FontWeight="Bold" Margin="0,0,0,8"/>
+					<ui:TextBlock Grid.Row="6" Grid.Column="0" Text="Current Heat" VerticalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
+					<ui:TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding Status.Heat, StringFormat=N2}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="18" Foreground="{Binding HeatColor}" Margin="0,0,0,8" Typography.NumeralAlignment="Tabular"/>
+					<ui:TextBlock Grid.Row="7" Grid.Column="0" Text="Current Trust Level" VerticalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" Margin="0,0,0,8"/>
+					<ui:TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Status.Trust}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="18" Foreground="#FF9A9A9A" Margin="0,0,0,8" Typography.NumeralAlignment="Tabular"/>
+					<ui:TextBlock Grid.Row="8" Grid.Column="0" Text="Last Data Sync" VerticalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A"/>
+					<ui:TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding LastUpdateTime}" VerticalAlignment="Center" HorizontalAlignment="left" FontSize="15" Foreground="#FF9A9A9A" Typography.NumeralAlignment="Tabular"/>
 					<Separator Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,5"/>
 					<Grid Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2">
 						<Grid.ColumnDefinitions>
@@ -178,7 +181,7 @@
 									<RowDefinition Height="*"/>
 									<RowDefinition Height="*"/>
 								</Grid.RowDefinitions>
-								<ui:TextBlock Grid.Row="0" Text="Thermal Throttling" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" Margin="0,5,0,0"/>
+								<ui:TextBlock Grid.Row="0" Text="Thermal Throttling" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" Margin="0,5,0,0"/>
 								<ui:TextBlock Grid.Row="1" Text="{Binding ThrottleStatusText}" Foreground="{Binding ThrottleStatusColor}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="5"/>
 							</Grid>
 						</Border>
@@ -188,7 +191,7 @@
 									<RowDefinition Height="auto"/>
 									<RowDefinition Height="auto"/>
 								</Grid.RowDefinitions>
-								<ui:TextBlock Grid.Row="0" Text="Rig Power" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" Margin="0,5,0,0"/>
+								<ui:TextBlock Grid.Row="0" Text="Rig Power" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" Margin="0,5,0,0"/>
 								<ui:TextBlock Grid.Row="1" Text="{Binding RigPowerStatusText}" VerticalAlignment="Bottom" Foreground="{Binding RigPowerStatusColor}" HorizontalAlignment="Center" Margin=" 5"/>
 							</Grid>
 						</Border>
@@ -204,7 +207,7 @@
 				<RowDefinition Height="*"/>
 			</Grid.RowDefinitions>
 			<!-- Start Wallet Card -->
-			<ui:Card Grid.Row="0" BorderThickness="3" Margin="5,5,14,5" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+			<ui:Card Grid.Row="0" BorderThickness="3" Margin="5,5,7,5" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="25"/>
@@ -215,8 +218,8 @@
 						<ColumnDefinition Width="auto"/>
 						<ColumnDefinition Width="*"/>
 					</Grid.ColumnDefinitions>
-					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Wallet" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="12" Foreground="#FF9A9A9A" FontWeight="Medium"/>
-					<ui:TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,0,5" FontSize="12" Foreground="#FF9A9A9A">
+					<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Wallet" VerticalAlignment="Bottom" Margin="0,0,0,5" FontSize="15" Foreground="#FF9A9A9A" FontWeight="Medium"/>
+					<ui:TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,0,5" FontSize="15" Foreground="#FF9A9A9A">
 						<Run Text="USD/BTC"/>
 						<Run Text="{Binding Status.Btc_Price_Usd,StringFormat=C2}" FontFamily="Segoe UI"/>
 					</ui:TextBlock>
@@ -235,25 +238,25 @@
 							<ColumnDefinition Width="*"/>
 							<ColumnDefinition Width="auto"/>
 						</Grid.ColumnDefinitions>
-						<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Total in BTC" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Left"/>
-						<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Total in USD" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Right"/>
-						<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="28" HorizontalAlignment="Left" Margin="0,15,0,15" >
-							<Run Text="{Binding Status.Btc_Total,StringFormat=F8}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text=" BTC" FontSize="12" Foreground="#FF9A9A9A" />
+						<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="Total in BTC" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Left"/>
+						<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Total in USD" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Right"/>
+						<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="28" HorizontalAlignment="Left" Margin="0,5,0,5" >
+							<Run Text="{Binding Status.Btc_Total,StringFormat=F8}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text=" BTC" FontSize="15" Foreground="#FF9A9A9A" />
 						</ui:TextBlock>
-						<ui:TextBlock Grid.Row="1" Grid.Column="1" FontSize="28" HorizontalAlignment="Right" Margin="0,15,0,15">
-							<Run Text="{Binding Btc_To_USD, StringFormat=N2, Mode=OneWay}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text=" USD" FontSize="12" Foreground="#FF9A9A9A"/>
+						<ui:TextBlock Grid.Row="1" Grid.Column="1" FontSize="28" HorizontalAlignment="Right" Margin="0,5,0, 5">
+							<Run Text="{Binding Btc_To_USD, StringFormat=N2, Mode=OneWay}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text=" USD" FontSize="15" Foreground="#FF9A9A9A"/>
 						</ui:TextBlock>
-						<ui:TextBlock Grid.Row="3" Grid.Column="0" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Left">
+						<ui:TextBlock Grid.Row="3" Grid.Column="0" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Left">
 							<Run Text="Hot" Foreground="#FFD00000"/>
 							<Run Text="{Binding Status.Btc_Hot, StringFormat=N8}" FontFamily="Segoe UI" FontWeight="Medium"/>
 						</ui:TextBlock>
-						<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
+						<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Right">
 							<Run Text="Cold" Foreground="#FF00FFF9"/>
 							<Run Text="{Binding Status.Btc_Cold, StringFormat=N8}" FontFamily="Segoe UI" FontWeight="Medium"/>
 						</ui:TextBlock>
                         <ProgressBar services:ProgressBarSmoother.SmoothValue="{Binding WalletStorageValue}" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Height="6" Margin="0,5,0,10" Background="#FF00FFF9" Foreground="#FFD00000" />
-						<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="Taint" FontSize="12" Foreground="#FF9A9A9A" VerticalAlignment="Bottom"/>
-						<ui:TextBlock Grid.Row="5" Grid.Column="1" FontSize="14" Foreground="{Binding TaintBarColor}" HorizontalAlignment="Right" FontWeight="Medium">
+						<ui:TextBlock Grid.Row="5" Grid.Column="0" Text="Taint" FontSize="15" Foreground="#FF9A9A9A" VerticalAlignment="Bottom"/>
+						<ui:TextBlock Grid.Row="5" Grid.Column="1" FontSize="16" Foreground="{Binding TaintBarColor}" HorizontalAlignment="Right" FontWeight="Medium">
 							<Run Text="{Binding Status.Btc_Taint, StringFormat=P2}"  FontFamily="Segoe UI" />
 						</ui:TextBlock>
                         <ProgressBar services:ProgressBarSmoother.SmoothValue="{Binding Status.Btc_Taint}" Foreground="{Binding TaintBarColor}" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Height="6" Margin="0,5,0,0" SmallChange="0" Maximum="1" LargeChange="0.1"/>
@@ -262,7 +265,7 @@
 			</ui:Card>
 			<!-- End Wallet Card -->
 			<!-- Start Rig Card -->
-			<ui:Card Grid.Row="1" Grid.Column="0" Margin="5,5,14,14" BorderThickness="3" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+			<ui:Card Grid.Row="1" Grid.Column="0" Margin="5,5,7,14" BorderThickness="3" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="auto"/>
@@ -284,8 +287,8 @@
 							<ColumnDefinition Width="*"/>
 							<ColumnDefinition Width="auto"/>
 						</Grid.ColumnDefinitions>
-                        <ui:TextBlock Grid.Row="0" Grid.Column="0" Text="RIG" FontSize="12" Foreground="#FF9A9A9A" FontWeight="Bold"/>
-                        <ui:TextBlock Grid.Row="0" Grid.Column="2" FontSize="12" Foreground="#FF9A9A9A">
+                        <ui:TextBlock Grid.Row="0" Grid.Column="0" Text="RIG" FontSize="15" Foreground="#FF9A9A9A" FontWeight="Bold"/>
+                        <ui:TextBlock Grid.Row="0" Grid.Column="2" FontSize="15" Foreground="#FF9A9A9A">
                             <Run Text="{Binding Rig.Chassis.Name}"/>
                             <Run Text="-"/>
                             <Run Text="{Binding Rig.Location.Name}"/>
@@ -308,22 +311,22 @@
 						<!-- Start Temperature Grids -->
 						<Grid Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center">
 							<Grid.RowDefinitions>
-								<RowDefinition Height="12"/>
+								<RowDefinition Height="18"/>
 								<RowDefinition Height="40"/>
 								<RowDefinition Height="12"/>
-								<RowDefinition Height="13"/>
+								<RowDefinition Height="16"/>
 							</Grid.RowDefinitions>
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="*"/>
 								<ColumnDefinition Width="auto"/>
 								<ColumnDefinition Width="*"/>
 							</Grid.ColumnDefinitions>
-							<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Temperature" HorizontalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" />
+							<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Temperature" HorizontalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" />
 							<ui:TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center">
-								<Run Text="{Binding Status.Rig_Temp_C}" FontSize="30"  Typography.NumeralAlignment="Tabular" FontWeight="Medium" FontFamily="Segoe UI"/><Run Text="°C" FontSize="16" Foreground="#FF9A9A9A"/>
+								<Run Text="{Binding Status.Rig_Temp_C}" FontSize="30"  Typography.NumeralAlignment="Tabular" FontWeight="Medium" FontFamily="Segoe UI"/><Run Text="°C" FontSize="18" Foreground="#FF9A9A9A"/>
 							</ui:TextBlock>
                             <ProgressBar services:ProgressBarSmoother.SmoothValue="{Binding GpuThrottleTempBarValue}" Grid.Row="2" Grid.Column="1" Foreground="{Binding GpuThrottleTempBarColor}" Height="12" Width="150"/>
-							<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Center" >
+							<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Center" >
 								<Run Text="Throttles at"/>
 								<Run Text="{Binding ThrottleTemp, Mode=OneWay}" Typography.NumeralAlignment="Tabular"/><Run Text="°C" FontFamily="Segoe UI"/>
 							</ui:TextBlock>
@@ -332,22 +335,22 @@
 						<!-- Start Power Draw Grids -->
 						<Grid Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center">
 							<Grid.RowDefinitions>
-								<RowDefinition Height="12"/>
+                                <RowDefinition Height="18"/>
 								<RowDefinition Height="40"/>
 								<RowDefinition Height="12"/>
-								<RowDefinition Height="13"/>
+								<RowDefinition Height="16"/>
 							</Grid.RowDefinitions>
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="*"/>
 								<ColumnDefinition Width="auto"/>
 								<ColumnDefinition Width="*"/>
 							</Grid.ColumnDefinitions>
-							<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Power Draw" HorizontalAlignment="Center" FontSize="12" Foreground="#FF9A9A9A" />
+							<ui:TextBlock Grid.Row="0" Grid.Column="1" Text="Power Draw" HorizontalAlignment="Center" FontSize="15" Foreground="#FF9A9A9A" />
 							<ui:TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center">
-								<Run Text="{Binding Status.Rig_Power_W}" FontSize="30"  Typography.NumeralAlignment="Tabular" FontWeight="Medium" FontFamily="Segoe UI"/><Run Text="W" FontSize="16" Foreground="#FF9A9A9A"/>
+								<Run Text="{Binding Status.Rig_Power_W}" FontSize="30"  Typography.NumeralAlignment="Tabular" FontWeight="Medium" FontFamily="Segoe UI"/><Run Text="W" FontSize="18" Foreground="#FF9A9A9A"/>
 							</ui:TextBlock>
                             <ProgressBar services:ProgressBarSmoother.SmoothValue="{Binding BreakerBarValue}" Grid.Row="2" Grid.Column="1" Foreground="{Binding BreakerBarColor}" Height="12" Width="150"/>
-							<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A" HorizontalAlignment="Center" >
+							<ui:TextBlock Grid.Row="3" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A" HorizontalAlignment="Center" >
 								<Run Text="{Binding BreakerUsage, StringFormat=P1, Mode=OneWay}" Typography.NumeralAlignment="Tabular"/>
 								<Run Text="of"/>
 								<Run Text="{Binding Rig.Location.Breaker_Max_Watts}" Typography.NumeralAlignment="Tabular"/><Run Text="W Breaker"/>
@@ -367,14 +370,14 @@
 							<ColumnDefinition Width="*"/>
 						</Grid.ColumnDefinitions>
 						<!-- Start GPU SIDE -->
-						<ui:TextBlock Grid.Row="0" Grid.Column="0" FontSize="12" Foreground="#FF9A9A9A">
+						<ui:TextBlock Grid.Row="0" Grid.Column="0" FontSize="15" Foreground="#FF9A9A9A">
 							<Run Text="GPUS"/>
 							<Run Text="{Binding Rig.Gpus.Count, Mode=OneWay}"/>
 							<Run Text="/"/>
 							<Run Text="{Binding Rig.Chassis.Gpu_Slots}"/>
 						</ui:TextBlock>
-						<ScrollViewer Grid.Row="1" Grid.Column="0" MaxHeight="160" Margin="0,0,15,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
-							<ItemsControl x:Name="List_GPU" ItemsSource="{Binding Rig.Gpus}" Margin="0,-4,0,-4">
+                        <ScrollViewer Grid.Row="1" Grid.Column="0" Height="{Binding ScrollerHeight}" Margin="0,0,10,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel" UseLayoutRounding="True">
+                            <ItemsControl x:Name="List_GPU" ItemsSource="{Binding Rig.Gpus}" Margin="0,-4,0,-4">
 								<ItemsControl.ItemTemplate>
 									<DataTemplate>
 										<Grid Margin="0,4,15,4" Height="60">
@@ -388,12 +391,12 @@
 												<ColumnDefinition Width="*"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
-											<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="20"/>
-											<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="12" Foreground="#FF9A9A9A" VerticalAlignment="Bottom">
+											<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="22"/>
+											<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="15" Foreground="#FF9A9A9A" VerticalAlignment="Bottom">
 												<Run Text="{Binding Tdp_Watts}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text="W TDP"/>
 											</ui:TextBlock>
-											<ProgressBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Value="{Binding Wear_Degradation}" Maximum="1" Height="8" VerticalAlignment="Center" Margin="0,2,8,0"/>
-											<ui:TextBlock Grid.Row="2" Grid.Column="2" FontSize="12"  Foreground="#FF9A9A9A" VerticalAlignment="Center">
+											<ProgressBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Value="{Binding Wear_Degradation}" Maximum="1" Height="8" VerticalAlignment="Center" Margin="0,2,20,0"/>
+                                            <ui:TextBlock Grid.Row="2" Grid.Column="2" FontSize="15"  Foreground="#FF9A9A9A" VerticalAlignment="Center" Margin="-15,0,0,0">
 												<Run Text="Wear"/>
 												<Run Text="{Binding Wear_Degradation, StringFormat=P0}" FontFamily="Segoe UI" FontWeight="Medium"/>
 											</ui:TextBlock>
@@ -404,13 +407,13 @@
 						</ScrollViewer>
 						<!-- END GPU SIDE -->
 						<!-- Start Cooling SIDE -->
-						<ui:TextBlock Grid.Row="0" Grid.Column="1" FontSize="12" Foreground="#FF9A9A9A">
+						<ui:TextBlock Grid.Row="0" Grid.Column="1" FontSize="15" Foreground="#FF9A9A9A">
 							<Run Text="Cooling"/>
 							<Run Text="{Binding Rig.Cooling.Count, Mode=OneWay}"/>
 							<Run Text="/"/>
 							<Run Text="{Binding Rig.Chassis.Cooling_Slots}"/>
 						</ui:TextBlock>
-						<ScrollViewer Grid.Row="1" Grid.Column="1" MaxHeight="160" Margin="0,0,15,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
+                        <ScrollViewer Grid.Row="1" Grid.Column="1" MaxHeight="{Binding ScrollerHeight}" Margin="0,0,0,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
 							<ItemsControl x:Name="List_Cooling" ItemsSource="{Binding Rig.Cooling}" Margin="0,-4,0,-4">
 								<ItemsControl.ItemTemplate>
 									<DataTemplate>
@@ -425,12 +428,12 @@
 												<ColumnDefinition Width="*"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
-											<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="20"/>
-											<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="12" Foreground="#FF9A9A9A" VerticalAlignment="Bottom">
+											<ui:TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="22"/>
+											<ui:TextBlock Grid.Row="1" Grid.Column="0" FontSize="15" Foreground="#FF9A9A9A" VerticalAlignment="Bottom">
 												<Run Text="{Binding Cooling_Watts}" FontFamily="Segoe UI" FontWeight="Medium"/><Run Text="W Capacity"/>
 											</ui:TextBlock>
-                                            <ProgressBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Value="{Binding Wear_Degradation}" Maximum="1" Height="8" VerticalAlignment="Center" Margin="0,2,8,0"/>
-											<ui:TextBlock Grid.Row="2" Grid.Column="2" FontSize="12"  Foreground="#FF9A9A9A" VerticalAlignment="Center">
+                                            <ProgressBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Value="{Binding Wear_Degradation}" Maximum="1" Height="8" VerticalAlignment="Center" Margin="0,2,20,0"/>
+                                            <ui:TextBlock Grid.Row="2" Grid.Column="2" FontSize="15"  Foreground="#FF9A9A9A" VerticalAlignment="Center" Margin="-15,0,0,0">
 												<Run Text="Wear"/>
 												<Run Text="{Binding Wear_Degradation, StringFormat=P0}" FontFamily="Segoe UI" FontWeight="Medium"/>
 											</ui:TextBlock>
@@ -442,13 +445,13 @@
 						<!-- End Cooling SIDE -->
 					</Grid>
 					<Separator Grid.Row="4" Margin="0,3,0,5"/>
-					<ui:TextBlock Grid.Row="5" FontSize="12">
+					<ui:TextBlock Grid.Row="5" FontSize="15">
 						<Run Text="CPU" Foreground="#FF9A9A9A"/>
 						<Run Text="{Binding Rig.Cpu.name}"/>
 						<Run Text="-"/>
 						<Run Text="{Binding Rig.Cpu.Tdp_Watts}" Typography.NumeralAlignment="Tabular"/><Run Text="W TDP"/>
 					</ui:TextBlock>
-					<ui:TextBlock Grid.Row="6" FontSize="12">
+					<ui:TextBlock Grid.Row="6" FontSize="15">
 						<Run Text="PSU" Foreground="#FF9A9A9A"/>
 						<Run Text="{Binding Rig.PSU.Name}" />
 						<Run Text="-" />

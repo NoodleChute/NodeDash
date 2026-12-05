@@ -1,4 +1,6 @@
 ﻿using NodeDash.ViewModels;
+using System.Diagnostics;
+using System.Windows;
 using Wpf.Ui.Controls;
 
 namespace NodeDash
@@ -14,14 +16,22 @@ namespace NodeDash
         {
             if (sender is System.Windows.Controls.ScrollViewer scrollViewer)
             {
-                // 56px = 48px Grid height + 8px vertical spacing
                 double step = 68.0;
-                double newOffset = scrollViewer.VerticalOffset + (e.Delta > 0 ? -step : step);
+                double currentIndex = Math.Round(scrollViewer.VerticalOffset / step);
+                double targetIndex = currentIndex + (e.Delta > 0 ? -1 : 1);
 
-                scrollViewer.ScrollToVerticalOffset(newOffset);
+                scrollViewer.ScrollToVerticalOffset(targetIndex * step);
                 e.Handled = true;
             }
         }
-    }
+        public void OnWindowSizeChanged(object sender, SizeChangedEventArgs e)
+        {
 
+            if(DataContext is NodeDash.ViewModels.MainViewModel viewModel)
+            {
+                viewModel.WindowHeight = e.NewSize.Height;
+            }
+            
+        }
+    }
 }
