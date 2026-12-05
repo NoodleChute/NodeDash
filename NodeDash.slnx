@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="NodeDash.csproj" />
+  <Project Path="NodeDash.csproj">
+    <BuildType Project="Release" />
+  </Project>
 </Solution>
